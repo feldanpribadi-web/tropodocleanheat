@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Tropodo CleanHeat — Magnificent Solution</title>
+  <meta name="claude:search" content="Situs gagasan Tropodo CleanHeat, layanan efisiensi termal dan pemulihan panas untuk IKM tahu. Berisi masalah, solusi, diagram alir interaktif, model bisnis, tahapan, dan sumber.">
+
+  <!-- Google Fonts: Montserrat (Headlines) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#102D50',
+            forest: '#16836B',
+            orange: '#E99435',
+            offwhite: '#F4F2EA',
+            charcoal: '#252B32',
+          },
+          fontFamily: {
+            display: ['Montserrat', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F4F2EA;
+      color: #252B32;
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Montserrat', sans-serif;
+    }
+    /* Highlight pulse for active measurement point on SVG diagram */
+    .measure-node {
+      transition: transform 0.25s ease, filter 0.25s ease, stroke-width 0.25s ease;
+      cursor: pointer;
+    }
+    .measure-node.active {
+      filter: drop-shadow(0 0 8px rgba(233, 148, 53, 0.75));
+      stroke-width: 3px;
+    }
+    .measure-card.active {
+      border-color: #E99435;
+      background-color: #ffffff;
+      box-shadow: 0 8px 24px -6px rgba(16, 45, 80, 0.14);
+      transform: translateY(-2px);
+    }
+    /* Subtle grid background for hero editorial texture */
+    .hero-grid {
+      background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    section[id]{scroll-margin-top:5rem}
+    h1,h2,h3{text-wrap:balance}
+    a:focus-visible,button:focus-visible{outline:3px solid #E99435;outline-offset:3px}
+    .measure-node:focus-visible circle{stroke:#102D50;stroke-width:5}
+    header nav a[aria-current]{color:#E99435;text-decoration:underline;text-underline-offset:8px}
+    summary{cursor:pointer}
+    :root{padding-bottom:env(safe-area-inset-bottom,0px)}
+    header{padding-top:env(safe-area-inset-top,0px)}
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*{transition:none!important}}
+  </style>
+</head>
+<body class="antialiased selection:bg-forest/20 selection:text-navy">
+
+  <!-- =====================================================================
+       1. STICKY NAVIGATION BAR
+       ===================================================================== -->
+  <header class="sticky top-0 z-50 bg-navy/95 backdrop-blur border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Brand Wordmark & Geometric Gear/Flame/Leaf SVG Mark -->
+        <a href="#beranda" class="flex items-center gap-3 group shrink-0">
+          <svg class="w-9 h-9 md:w-10 md:h-10 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Magnificent Solution">
+            <!-- Gear arc (Navy/Light Steel) -->
+            <path d="M27 8h10l1.5 6a17.5 17.5 0 0 1 5.2 2.2l5.3-3.2 7 7-3.2 5.3A17.5 17.5 0 0 1 55 30.5L61 32v10l-6 1.5a17.5 17.5 0 0 1-2.2 5.2l-5.3-3.2-7 7" stroke="#93B4D4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+            <!-- Outer dark gear body -->
+            <circle cx="28" cy="34" r="17" stroke="#1E5288" stroke-width="5"/>
+            <!-- Flame (Warm Orange) -->
+            <path d="M31 15c2.2 5.5-2.5 8.8-2.5 14.5 0 4.8 3.2 8.2 3.2 12.2 0 4.5-3.2 7.8-7.5 7.8-4.5 0-8-3.8-8-8.8 0-6.2 4.8-10.5 7.2-15.2 1.2-2.4 1.5-5.2 1.2-7.8 2.6 1.1 5.2 2.8 6.4 5.3z" fill="#E99435"/>
+            <!-- Leaf (Forest Green) -->
+            <path d="M18 52c4.5-7 13.5-11.5 26-10.5-3.2 8.5-10.8 14-20.5 14-2.2 0-4-.4-5.5-1 0-.9 0-1.7 0-2.5z" fill="#16836B"/>
+            <path d="M19 52.5c5.5-4.2 12.5-7 20.5-8.2" stroke="#F4F2EA" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <div class="leading-tight">
+            <span class="block font-display font-extrabold text-white text-sm sm:text-base tracking-wide">MAGNIFICENT SOLUTION</span>
+            <span class="hidden sm:block text-[10px] tracking-[0.2em] text-orange font-semibold">ENGINEERING • ENERGY • IMPACT</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-white/85">
+          <a href="#beranda" class="hover:text-orange transition-colors">Beranda</a>
+          <a href="#masalah" class="hover:text-orange transition-colors">Masalah</a>
+          <a href="#solusi" class="hover:text-orange transition-colors">Solusi</a>
+          <a href="#cara-kerja" class="hover:text-orange transition-colors">Cara Kerja</a>
+          <a href="#model-bisnis" class="hover:text-orange transition-colors">Model Bisnis</a>
+          <a href="#peta-jalan" class="hover:text-orange transition-colors">Peta Jalan</a>
+          <a href="#tim" class="hover:text-orange transition-colors">Tim</a>
+        </nav>
+
+        <!-- Status Pill + Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <span class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-forest/20 border border-forest/50 text-emerald-200 text-xs font-semibold tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            Tahap Ide • Desk Research
+          </span>
+          <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden p-2 rounded-lg text-white hover:bg-white/10 transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" class="hidden lg:hidden pb-4 border-t border-white/10 pt-3">
+        <nav class="flex flex-col gap-2 text-sm font-medium text-white/90">
+          <a href="#beranda" class="px-3 py-2 rounded-lg hover:bg-white/10">Beranda</a>
+          <a href="#masalah" class="px-3 py-2 rounded-lg hover:bg-white/10">Masalah</a>
+          <a href="#solusi" class="px-3 py-2 rounded-lg hover:bg-white/10">Solusi</a>
+          <a href="#cara-kerja" class="px-3 py-2 rounded-lg hover:bg-white/10">Cara Kerja</a>
+          <a href="#model-bisnis" class="px-3 py-2 rounded-lg hover:bg-white/10">Model Bisnis</a>
+          <a href="#peta-jalan" class="px-3 py-2 rounded-lg hover:bg-white/10">Peta Jalan</a>
+          <a href="#tim" class="px-3 py-2 rounded-lg hover:bg-white/10">Tim</a>
+        </nav>
+        <div class="mt-3 px-3">
+          <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-forest/25 border border-forest/50 text-emerald-200 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            Tahap Ide • Desk Research
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         2. HERO SECTION (FULL-WIDTH DEEP NAVY EDITORIAL)
+         ===================================================================== -->
+    <section id="beranda" class="relative bg-navy hero-grid text-white overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-28">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Editorial Column -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] sm:text-xs font-semibold tracking-widest uppercase text-amber-200">
+              SHELL LIVEWIRE INDONESIA 2026 • ENVIRONMENTAL SUSTAINABILITY
+            </div>
+
+            <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.08]">
+              TROPODO<br />
+              <span class="text-orange">CLEANHEAT</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-white/85 max-w-2xl leading-relaxed">
+              Layanan efisiensi termal dan pemulihan panas untuk Industri Kecil dan Menengah (IKM) tahu di Desa Tropodo, Sidoarjo.
+            </p>
+
+            <!-- Thesis Quote -->
+            <blockquote class="border-l-4 border-orange pl-5 py-1 text-sm sm:text-base italic text-white/90 bg-white/5 rounded-r-lg pr-4">
+              “Kurangi kebutuhan energi terlebih dahulu, kemudian pastikan pilihan energi bersih dapat digunakan secara ekonomis dan berkelanjutan.”
+            </blockquote>
+
+            <!-- CTAs -->
+            <div class="flex flex-wrap gap-4 pt-2">
+              <a href="#cara-kerja" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-orange hover:bg-[#d98426] text-navy font-display font-bold text-sm tracking-wide shadow-lg transition-colors">
+                Pelajari Cara Kerja
+                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                </svg>
+              </a>
+              <a href="#peta-jalan" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl border border-white/30 hover:border-white hover:bg-white/10 text-white font-display font-semibold text-sm tracking-wide transition-colors">
+                Lihat Peta Jalan
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Stats Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-white/5 backdrop-blur border border-white/15 rounded-2xl p-6 sm:p-8 space-y-6 shadow-2xl">
+              <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                <span class="text-xs font-semibold uppercase tracking-widest text-emerald-300">Ringkasan Konteks</span>
+                <span class="text-xs text-white/60">Desa Tropodo, Krian</span>
+              </div>
+
+              <div class="space-y-5">
+                <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+                  <div>
+                    <div class="font-display font-extrabold text-3xl sm:text-4xl text-white">Sekitar 44 IKM</div>
+                    <p class="text-sm text-white/75 mt-1">Sentra industri tahu Desa Tropodo</p>
+                  </div>
+                  <span class="text-[11px] font-medium px-2.5 py-1 rounded-md bg-forest/30 text-emerald-200 shrink-0">KLH/BPLH, 2025</span>
+                </div>
+
+                <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+                  <div>
+                    <div class="font-display font-extrabold text-3xl sm:text-4xl text-white">Sejak 1940-an</div>
+                    <p class="text-sm text-white/75 mt-1">Beroperasi di Kecamatan Krian, Sidoarjo</p>
+                  </div>
+                  <span class="text-[11px] font-medium px-2.5 py-1 rounded-md bg-white/10 text-white/80 shrink-0">Sentra Historis</span>
+                </div>
+
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <div class="font-display font-extrabold text-3xl sm:text-4xl text-orange">1–2 IKM</div>
+                    <p class="text-sm text-white/75 mt-1">Sasaran uji coba terbatas, belum dilaksanakan</p>
+                  </div>
+                  <span class="text-[11px] font-medium px-2.5 py-1 rounded-md bg-orange/20 text-amber-200 shrink-0">Rencana</span>
+                </div>
+              </div>
+
+              <p class="text-[11px] text-white/60 leading-relaxed pt-2 border-t border-white/10">
+                Gagasan berada pada tahap ide (<em>desk research</em>). Belum ada klaim angka penghematan, prototipe, atau uji lapangan di Tropodo.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. MASALAH & PEMAHAMAN (#masalah)
+         ===================================================================== -->
+    <section id="masalah" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy">Tantangan Energi di Tropodo</h2>
+          <p class="text-lg text-charcoal/80 mt-3">Mengapa larangan bahan bakar terlarang saja tidak cukup.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Card 1 -->
+          <article class="bg-white rounded-2xl p-7 border border-navy/10 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-navy/5 text-navy flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-xl text-navy mb-3">Kendala Biaya &amp; Pasokan</h3>
+              <p class="text-sm leading-relaxed text-charcoal/85">
+                Harga kayu bakar yang dinilai mahal dan pasokan yang sulit mendorong sebagian usaha memakai bahan bakar terlarang karena lebih murah, meski telah ada larangan dan komitmen bersama.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-offwhite text-[11px] font-semibold text-forest uppercase tracking-wider">
+              Sumber: DLHK Sidoarjo (2025); KLH/BPLH (2025)
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="bg-white rounded-2xl p-7 border border-navy/10 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-forest/10 text-forest flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/>
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-xl text-navy mb-3">Bukan Sekadar Mengganti Bahan Bakar</h3>
+              <p class="text-sm leading-relaxed text-charcoal/85">
+                Studi di Gunung Sulah, Bandar Lampung mencatat <strong>38 dari 40 IKM</strong> mengandalkan kayu bakar karena panasnya relatif tahan lama untuk proses pemasakan tahu berkelanjutan.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-offwhite text-[11px] font-semibold text-forest uppercase tracking-wider">
+              Sumber: Ningsih et al. (2026)
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="bg-white rounded-2xl p-7 border border-navy/10 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-orange/15 text-orange flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-xl text-navy mb-3">Kualitas &amp; Efisiensi Tungku</h3>
+              <p class="text-sm leading-relaxed text-charcoal/85">
+                Kadar air sangat memengaruhi nilai kalor kayu. Kondisi tungku atau ketel juga berpengaruh: audit empat produsen tahu mencatat masukan energi 6,03–19,01 MJ per kg tahu. Angka ini bukan data Tropodo.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-offwhite text-[11px] font-semibold text-forest uppercase tracking-wider">
+              Sumber: FAO; Markumningsih et al. (2013)
+            </div>
+          </article>
+        </div>
+        <p class="mt-8 border-l-4 border-orange bg-white rounded-r-xl p-5 text-sm leading-relaxed"><strong class="text-navy">Masih terjadi pada 2026.</strong> Pada 20 Mei 2026, TitikTerang melaporkan asap berbau pembakaran campuran kayu dan plastik di Dusun Klagen. Skalanya belum diverifikasi oleh tim.</p>
+      </div>
+    </section>
+
+    <!-- SOLUSI: MEMPERKENALKAN TROPODO CLEANHEAT (#solusi)
+         ===================================================================== -->
+    <section id="solusi" class="py-16 sm:py-24 bg-white border-y border-navy/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div class="max-w-2xl">
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy">Memperkenalkan Tropodo CleanHeat</h2>
+            <p class="text-charcoal/80 mt-3 leading-relaxed">
+              Pendekatan <em>retrofit</em> selektif pada tungku atau ketel eksisting milik IKM—bukan mengganti seluruh peralatan dengan satu paket seragam.
+            </p>
+          </div>
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-offwhite border border-navy/10 text-xs font-semibold text-navy shrink-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-orange"></span>
+            Konfigurasi Akhir Ditentukan Hasil Audit
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Pillar 01 -->
+          <div class="rounded-2xl bg-offwhite p-8 border border-navy/10 flex flex-col">
+            <span class="inline-flex items-center self-start px-3.5 py-1 rounded-full bg-forest text-white font-display font-bold text-xs tracking-wider mb-5">
+              01 – Efisiensi Termal
+            </span>
+            <h3 class="font-display font-bold text-xl text-navy mb-3">Menekan Kehilangan Panas</h3>
+            <p class="text-sm text-charcoal/85 leading-relaxed">
+              Perbaikan insulasi pada tungku, ketel, dan jalur perpipaan untuk mengurangi kehilangan panas. Material dipilih sesuai suhu operasi dan keselamatan kerja.
+            </p>
+          </div>
+
+          <!-- Pillar 02 -->
+          <div class="rounded-2xl bg-offwhite p-8 border border-navy/10 flex flex-col">
+            <span class="inline-flex items-center self-start px-3.5 py-1 rounded-full bg-forest text-white font-display font-bold text-xs tracking-wider mb-5">
+              02 – Optimasi Pembakaran
+            </span>
+            <h3 class="font-display font-bold text-xl text-navy mb-3">Pembakaran Lebih Stabil</h3>
+            <p class="text-sm text-charcoal/85 leading-relaxed">
+              Evaluasi suplai udara dan kondisi operasi secara bertahap agar pembakaran lebih stabil, dengan pemantauan CO, temperatur, dan tarikan cerobong (<em>draft</em>).
+            </p>
+          </div>
+
+          <!-- Pillar 03 -->
+          <div class="rounded-2xl bg-offwhite p-8 border border-navy/10 flex flex-col">
+            <span class="inline-flex items-center self-start px-3.5 py-1 rounded-full bg-forest text-white font-display font-bold text-xs tracking-wider mb-5">
+              03 – Pemulihan Panas Buang
+            </span>
+            <h3 class="font-display font-bold text-xl text-navy mb-3">Pemanfaatan Gas Buang</h3>
+            <p class="text-sm text-charcoal/85 leading-relaxed">
+              Pemanfaatan panas gas buang melalui penukar panas <em>shell-and-tube</em> untuk memanaskan awal air proses—diterapkan apabila layak secara teknis dan ekonomis.
+            </p>
+          </div>
+        </div>
+        <div class="mt-8 rounded-2xl bg-navy text-white p-7 sm:p-9">
+          <h3 class="font-display font-bold text-xl">Mengapa audit didahulukan</h3>
+          <p class="mt-3 max-w-3xl text-sm leading-relaxed text-white/90">Olahan tim atas studi tungku tahu di Subang menunjukkan pemanasan air dari panas buang mungkin hanya menghemat sekitar <strong class="text-orange">5–9% bahan bakar</strong> (asumsi efisiensi tungku 20–35%). Ini ilustrasi dari lokasi lain, bukan proyeksi Tropodo. Karena itu insulasi dan pembakaran dinilai lebih dahulu, dan penukar panas dipasang hanya bila layak.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. CARA KERJA & ARSITEKTUR SISTEM (#cara-kerja)
+         ===================================================================== -->
+    <section id="cara-kerja" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10">
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy">Cara Kerja Tropodo CleanHeat</h2>
+          <p class="text-charcoal/80 mt-3 leading-relaxed">
+            Skema konseptual pemulihan panas dengan <strong>pemisahan fisik penuh</strong> antara gas buang dan air proses. Ketuk atau klik titik ukur <strong>M</strong> atau <strong>T1–T4</strong> di bawah untuk melihat fungsi pengukurannya.
+          </p>
+        </div>
+
+        <!-- Crisp White Card containing Interactive SVG Process Diagram -->
+        <div class="bg-white rounded-3xl p-5 sm:p-8 border border-navy/10 shadow-sm">
+          <!-- Diagram Header Legend -->
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-offwhite text-xs font-semibold">
+            <span class="text-navy uppercase tracking-wider font-display">Skema Aliran Energi &amp; Pemulihan Panas (Konseptual)</span>
+            <div class="flex flex-wrap items-center gap-4 text-charcoal/80">
+              <span class="inline-flex items-center gap-1.5"><span class="w-4 h-1 rounded bg-forest inline-block"></span> Biomassa Legal</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-4 h-1 rounded bg-orange inline-block"></span> Gas Buang Panas</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-4 h-1 rounded bg-[#2563EB] inline-block"></span> Air Proses (Terpisah)</span>
+            </div>
+          </div>
+
+          <!-- Responsive Diagram Image Container -->
+          <figure class="w-full">
+            <p class="sm:hidden mb-2 text-xs text-charcoal/70">Geser diagram ke samping untuk melihat seluruh alur.</p>
+            <div class="rounded-2xl overflow-hidden bg-[#FAF9F5] border border-navy/10 p-2 sm:p-4 overflow-x-auto">
+              <svg viewBox="0 0 1100 500" class="w-full min-w-[760px] h-auto block" role="group" aria-label="Diagram alir sistem pemulihan panas Tropodo CleanHeat">
+                <defs>
+                  <!-- Arrowheads -->
+                  <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#16836B" />
+                  </marker>
+                  <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#E99435" />
+                  </marker>
+                  <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563EB" />
+                  </marker>
+                </defs>
+
+                <!-- Background -->
+                <rect x="0" y="0" width="1100" height="500" rx="16" fill="#FAF9F5" />
+
+                <!-- =========================================================
+                     ALUR KONEKTOR & PANAH
+                     ========================================================= -->
+                <!-- 1. Biomassa Legal -> M -> Tungku -->
+                <line x1="200" y1="88" x2="262" y2="88" stroke="#16836B" stroke-width="3.5" />
+                <line x1="306" y1="88" x2="365" y2="88" stroke="#16836B" stroke-width="3.5" marker-end="url(#arrow-green)" />
+
+                <!-- 2. Tungku -> Panas Proses Tahu -->
+                <line x1="740" y1="108" x2="848" y2="108" stroke="#E99435" stroke-width="3.5" marker-end="url(#arrow-orange)" />
+
+                <!-- 3. Tungku -> Gas Buang Panas (vertikal) -> T1 -> Shell-and-Tube HX -->
+                <line x1="555" y1="194" x2="555" y2="278" stroke="#E99435" stroke-width="3.5" />
+                <line x1="555" y1="322" x2="555" y2="351" stroke="#E99435" stroke-width="3.5" marker-end="url(#arrow-orange)" />
+
+                <!-- 4. Shell-and-Tube HX -> T2 -> Cerobong -->
+                <line x1="755" y1="406" x2="813" y2="406" stroke="#E99435" stroke-width="3.5" />
+                <line x1="857" y1="406" x2="896" y2="406" stroke="#E99435" stroke-width="3.5" marker-end="url(#arrow-orange)" />
+
+                <!-- 5. Air Proses Dingin -> Pompa Sirkulasi -> T3 -> Shell-and-Tube HX -->
+                <line x1="190" y1="406" x2="214" y2="406" stroke="#2563EB" stroke-width="3.5" />
+                <line x1="286" y1="406" x2="311" y2="406" stroke="#2563EB" stroke-width="3.5" />
+                <line x1="355" y1="406" x2="380" y2="406" stroke="#2563EB" stroke-width="3.5" marker-end="url(#arrow-blue)" />
+
+                <!-- 6. Shell-and-Tube HX -> T4 -> Bridge Arc melewati Gas Buang -> Tangki Pemanasan Awal -->
+                <line x1="680" y1="360" x2="680" y2="277" stroke="#2563EB" stroke-width="3.5" />
+                <!-- Jalur horizontal biru dengan bridge arc (lompatan kecil) di x=555 -->
+                <path d="M 658 255 L 570 255 A 15 15 0 0 0 540 255 L 336 255" fill="none" stroke="#2563EB" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrow-blue)" />
+
+                <!-- 7. Tangki Pemanasan Awal -> naik -> belok kanan masuk sisi kiri Tungku -->
+                <path d="M 210 215 L 210 156 L 365 156" fill="none" stroke="#2563EB" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#arrow-blue)" />
+
+                <!-- =========================================================
+                     KOTAK PERALATAN & LABEL
+                     ========================================================= -->
+                <!-- Biomassa Legal -->
+                <rect x="40" y="54" width="160" height="68" rx="12" fill="#FFFFFF" stroke="#16836B" stroke-width="2.5" />
+                <text x="120" y="83" text-anchor="middle" fill="#102D50" font-family="Montserrat, sans-serif" font-weight="800" font-size="13">BIOMASSA</text>
+                <text x="120" y="101" text-anchor="middle" fill="#16836B" font-family="Montserrat, sans-serif" font-weight="800" font-size="13">LEGAL</text>
+
+                <!-- Tungku / Ketel Eksisting -->
+                <rect x="375" y="34" width="365" height="160" rx="18" fill="#102D50" />
+                <text x="557.5" y="72" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="800" font-size="18" letter-spacing="0.5">TUNGKU / KETEL EKSISTING</text>
+                <text x="415" y="105" fill="#F4F2EA" font-family="Inter, sans-serif" font-size="13.5" font-weight="500">• Perbaikan insulasi termal</text>
+                <text x="415" y="130" fill="#F4F2EA" font-family="Inter, sans-serif" font-size="13.5" font-weight="500">• Optimasi suplai udara pembakaran</text>
+                <text x="557.5" y="164" text-anchor="middle" fill="#E99435" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" font-style="italic">Peralatan lama tetap dimanfaatkan</text>
+
+                <!-- Panas Proses Tahu -->
+                <rect x="858" y="64" width="202" height="88" rx="14" fill="#FFFFFF" stroke="#E99435" stroke-width="2.5" />
+                <text x="959" y="96" text-anchor="middle" fill="#102D50" font-family="Montserrat, sans-serif" font-weight="800" font-size="13">PANAS PROSES TAHU</text>
+                <text x="959" y="118" text-anchor="middle" fill="#252B32" font-family="Inter, sans-serif" font-size="11.5">(Perebusan sari kedelai)</text>
+
+                <!-- Label Gas Buang Panas (sebelah kiri garis vertikal, tidak bertumpuk) -->
+                <text x="541" y="232" text-anchor="end" fill="#C9731A" font-family="Inter, sans-serif" font-size="12" font-weight="700">Gas Buang</text>
+                <text x="541" y="247" text-anchor="end" fill="#C9731A" font-family="Inter, sans-serif" font-size="12" font-weight="700">Panas</text>
+
+                <!-- Tangki Pemanasan Awal (Air Hangat) -->
+                <rect x="88" y="215" width="240" height="80" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5" />
+                <text x="208" y="249" text-anchor="middle" fill="#102D50" font-family="Montserrat, sans-serif" font-weight="800" font-size="12.5">TANGKI PEMANASAN AWAL</text>
+                <text x="208" y="269" text-anchor="middle" fill="#2563EB" font-family="Inter, sans-serif" font-size="12" font-weight="700">(AIR HANGAT)</text>
+
+                <!-- Air Proses Dingin -->
+                <rect x="36" y="370" width="154" height="72" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5" />
+                <text x="113" y="401" text-anchor="middle" fill="#102D50" font-family="Montserrat, sans-serif" font-weight="800" font-size="12.5">AIR PROSES</text>
+                <text x="113" y="419" text-anchor="middle" fill="#2563EB" font-family="Montserrat, sans-serif" font-weight="800" font-size="12.5">DINGIN</text>
+
+                <!-- Pompa Sirkulasi -->
+                <circle cx="250" cy="406" r="36" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5" />
+                <text x="250" y="402" text-anchor="middle" fill="#102D50" font-family="Inter, sans-serif" font-weight="700" font-size="11">Pompa</text>
+                <text x="250" y="417" text-anchor="middle" fill="#102D50" font-family="Inter, sans-serif" font-weight="700" font-size="11">Sirkulasi</text>
+
+                <!-- Shell-and-Tube Heat Exchanger -->
+                <rect x="388" y="360" width="367" height="94" rx="16" fill="#FFFFFF" stroke="#102D50" stroke-width="3" />
+                <!-- Garis putus-putus gas buang panas (atas) -->
+                <line x1="410" y1="378" x2="733" y2="378" stroke="#E99435" stroke-width="2.5" stroke-dasharray="8 6" />
+                <!-- Dinding pemisah padat -->
+                <line x1="410" y1="407" x2="733" y2="407" stroke="#102D50" stroke-width="3" />
+                <!-- Garis putus-putus air proses (bawah) -->
+                <line x1="410" y1="436" x2="733" y2="436" stroke="#2563EB" stroke-width="2.5" stroke-dasharray="8 6" />
+                <!-- Kotak label inti di tengah -->
+                <rect x="444" y="387" width="255" height="40" rx="8" fill="#102D50" />
+                <text x="571.5" y="404" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="800" font-size="12.5" letter-spacing="0.4">SHELL-AND-TUBE HX</text>
+                <text x="571.5" y="420" text-anchor="middle" fill="#F4F2EA" font-family="Inter, sans-serif" font-size="10.5" font-weight="500">Dinding pemisah (tidak bercampur)</text>
+                <!-- Caption bawah HX -->
+                <text x="571.5" y="478" text-anchor="middle" fill="#252B32" font-family="Inter, sans-serif" font-size="12" font-weight="600">Akses inspeksi &amp; pembersihan jelaga / abu</text>
+
+                <!-- Cerobong -->
+                <rect x="905" y="366" width="155" height="80" rx="14" fill="#FFFFFF" stroke="#102D50" stroke-width="2.5" />
+                <text x="982.5" y="411" text-anchor="middle" fill="#102D50" font-family="Montserrat, sans-serif" font-weight="800" font-size="14">CEROBONG</text>
+
+                <!-- =========================================================
+                     TITIK UKUR INTERAKTIF (M, T1, T2, T3, T4)
+                     ========================================================= -->
+                <!-- M -->
+                <g class="measure-node" data-point="M" onclick="selectPoint('M')" tabindex="0" role="button" aria-label="Titik ukur M: Massa Biomassa">
+                  <circle cx="284" cy="88" r="22" fill="#16836B" stroke="#FFFFFF" stroke-width="2.5" />
+                  <text x="284" y="93" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="800" font-size="14">M</text>
+                </g>
+
+                <!-- T1 -->
+                <g class="measure-node" data-point="T1" onclick="selectPoint('T1')" tabindex="0" role="button" aria-label="Titik ukur T1: Suhu Gas Masuk HX">
+                  <circle cx="555" cy="300" r="22" fill="#E99435" stroke="#FFFFFF" stroke-width="2.5" />
+                  <text x="555" y="305" text-anchor="middle" fill="#102D50" font-family="Montserrat, sans-serif" font-weight="800" font-size="14">T1</text>
+                </g>
+
+                <!-- T2 -->
+                <g class="measure-node" data-point="T2" onclick="selectPoint('T2')" tabindex="0" role="button" aria-label="Titik ukur T2: Suhu Gas Keluar HX">
+                  <circle cx="835" cy="406" r="22" fill="#E99435" stroke="#FFFFFF" stroke-width="2.5" />
+                  <text x="835" y="411" text-anchor="middle" fill="#102D50" font-family="Montserrat, sans-serif" font-weight="800" font-size="14">T2</text>
+                </g>
+
+                <!-- T3 -->
+                <g class="measure-node" data-point="T3" onclick="selectPoint('T3')" tabindex="0" role="button" aria-label="Titik ukur T3: Suhu Air Masuk HX">
+                  <circle cx="333" cy="406" r="22" fill="#2563EB" stroke="#FFFFFF" stroke-width="2.5" />
+                  <text x="333" y="411" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="800" font-size="14">T3</text>
+                </g>
+
+                <!-- T4 -->
+                <g class="measure-node" data-point="T4" onclick="selectPoint('T4')" tabindex="0" role="button" aria-label="Titik ukur T4: Suhu Air Keluar HX">
+                  <circle cx="680" cy="255" r="22" fill="#2563EB" stroke="#FFFFFF" stroke-width="2.5" />
+                  <text x="680" y="260" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="800" font-size="14">T4</text>
+                </g>
+              </svg>
+            </div>
+            <figcaption class="mt-3 text-center text-xs text-charcoal/70 leading-relaxed">
+              Skema konseptual pemulihan panas dengan dinding pemisah fisik antara gas buang dan air proses. Titik ukur <strong>M</strong> dan <strong>T1–T4</strong> merupakan rencana pengukuran audit <em>baseline</em>.
+            </figcaption>
+          </figure>
+
+          <!-- Interactive Measurement Legend Cards -->
+          <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+            <button type="button" class="measure-card text-left p-4 rounded-xl bg-offwhite border-2 border-transparent transition-all" data-card="M" onclick="selectPoint('M')">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-forest text-white font-display font-bold text-xs mb-2">M</span>
+              <h4 class="font-display font-bold text-xs text-navy uppercase tracking-wide">Massa Biomassa</h4>
+              <p class="text-[11px] text-charcoal/80 mt-1 leading-snug">Massa bahan bakar per <em>batch</em> (kg), kadar air, dan nilai kalor (LHV).</p>
+            </button>
+
+            <button type="button" class="measure-card text-left p-4 rounded-xl bg-offwhite border-2 border-transparent transition-all" data-card="T1" onclick="selectPoint('T1')">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange text-navy font-display font-bold text-xs mb-2">T1</span>
+              <h4 class="font-display font-bold text-xs text-navy uppercase tracking-wide">Gas Masuk HX</h4>
+              <p class="text-[11px] text-charcoal/80 mt-1 leading-snug">Suhu gas buang sebelum masuk penukar panas (termokopel).</p>
+            </button>
+
+            <button type="button" class="measure-card text-left p-4 rounded-xl bg-offwhite border-2 border-transparent transition-all" data-card="T2" onclick="selectPoint('T2')">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange text-navy font-display font-bold text-xs mb-2">T2</span>
+              <h4 class="font-display font-bold text-xs text-navy uppercase tracking-wide">Gas Keluar HX</h4>
+              <p class="text-[11px] text-charcoal/80 mt-1 leading-snug">Suhu gas menuju cerobong; dijaga agar mencegah kondensasi korosif.</p>
+            </button>
+
+            <button type="button" class="measure-card text-left p-4 rounded-xl bg-offwhite border-2 border-transparent transition-all" data-card="T3" onclick="selectPoint('T3')">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#2563EB] text-white font-display font-bold text-xs mb-2">T3</span>
+              <h4 class="font-display font-bold text-xs text-navy uppercase tracking-wide">Air Masuk HX</h4>
+              <p class="text-[11px] text-charcoal/80 mt-1 leading-snug">Suhu awal air proses sebelum menerima panas dari gas buang.</p>
+            </button>
+
+            <button type="button" class="measure-card text-left p-4 rounded-xl bg-offwhite border-2 border-transparent transition-all" data-card="T4" onclick="selectPoint('T4')">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#2563EB] text-white font-display font-bold text-xs mb-2">T4</span>
+              <h4 class="font-display font-bold text-xs text-navy uppercase tracking-wide">Air Keluar HX</h4>
+              <p class="text-[11px] text-charcoal/80 mt-1 leading-snug">Suhu air pemanasan awal menuju ketel; bersama debit menghitung kW.</p>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. MODEL BISNIS (#model-bisnis)
+         ===================================================================== -->
+    <section id="model-bisnis" class="py-16 sm:py-24 bg-white border-y border-navy/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy">Layanan Terpadu 5 Tahap</h2>
+          <p class="text-charcoal/80 mt-3 leading-relaxed">
+            Bukan sekadar menjual tungku standar, melainkan satu paket layanan yang dirancang sesuai keterbatasan dan kondisi peralatan setiap IKM.
+          </p>
+        </div>
+
+        <!-- 5 Sequential Stages -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-10">
+          <div class="p-6 rounded-2xl bg-offwhite border border-navy/10">
+            <span class="font-display font-extrabold text-2xl text-orange">01</span>
+            <h3 class="font-display font-bold text-base text-navy mt-2 mb-2">Audit Energi &amp; Baseline</h3>
+            <p class="text-xs text-charcoal/80 leading-relaxed">Pencatatan bahan bakar, output tahu, suhu, dan biaya energi per <em>batch</em>.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-offwhite border border-navy/10">
+            <span class="font-display font-extrabold text-2xl text-orange">02</span>
+            <h3 class="font-display font-bold text-base text-navy mt-2 mb-2">Desain Retrofit Kustom</h3>
+            <p class="text-xs text-charcoal/80 leading-relaxed">Pemilihan insulasi, suplai udara, dan kelayakan <em>heat exchanger</em>.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-offwhite border border-navy/10">
+            <span class="font-display font-extrabold text-2xl text-orange">03</span>
+            <h3 class="font-display font-bold text-base text-navy mt-2 mb-2">Instalasi &amp; Penyesuaian</h3>
+            <p class="text-xs text-charcoal/80 leading-relaxed">Pemasangan bersama bengkel fabrikasi lokal di luar jam produksi.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-offwhite border border-navy/10">
+            <span class="font-display font-extrabold text-2xl text-orange">04</span>
+            <h3 class="font-display font-bold text-base text-navy mt-2 mb-2">Pemantauan Kinerja</h3>
+            <p class="text-xs text-charcoal/80 leading-relaxed">Perbandingan konsumsi energi dan biaya sebelum–sesudah <em>retrofit</em>.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-offwhite border border-navy/10">
+            <span class="font-display font-extrabold text-2xl text-orange">05</span>
+            <h3 class="font-display font-bold text-base text-navy mt-2 mb-2">Perawatan &amp; Pendampingan</h3>
+            <p class="text-xs text-charcoal/80 leading-relaxed">Inspeksi berkala, pembersihan <em>heat exchanger</em>, dan catatan operasi.</p>
+          </div>
+        </div>
+
+        <!-- Revenue Streams Box (Forest Green) -->
+        <div class="rounded-2xl bg-forest text-white p-7 sm:p-9 shadow-md">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-200">Rencana Sumber Pendapatan</span>
+              <h3 class="font-display font-bold text-2xl mt-1">Skema Pendapatan yang Diuji</h3>
+              <p class="text-sm text-white/90 mt-2 max-w-3xl leading-relaxed">
+                Biaya audit, desain &amp; instalasi <em>retrofit</em>, perawatan berkala, serta pengelolaan pasokan biomassa legal kolektif apabila terbukti layak. Opsi pembayaran bertahap atau berbasis penghematan hanya diuji setelah <em>baseline</em> disepakati.
+              </p>
+            </div>
+            <div class="shrink-0">
+              <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-xs font-semibold">
+                Harga Ditetapkan Pasca Audit
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. PETA JALAN & INDIKATOR DAMPAK (#peta-jalan)
+         ===================================================================== -->
+    <section id="peta-jalan" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div class="max-w-2xl">
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy">Tahapan Pengembangan</h2>
+            <p class="text-charcoal/80 mt-3 leading-relaxed">
+              Jadwal implementasi bersifat indikatif dan baru dimulai setelah akses lapangan, izin, pendamping teknis, dan persetujuan pemilik IKM diperoleh.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange text-navy font-display font-bold text-xs tracking-wider uppercase shadow-sm shrink-0">
+            Status Saat Ini: Tahap Ide – Desk Research
+          </span>
+        </div>
+
+        <!-- Timeline -->
+        <div class="relative grid grid-cols-1 md:grid-cols-5 gap-6 mb-14">
+          <div class="hidden md:block absolute top-7 left-6 right-6 h-0.5 bg-navy/15 -z-0"></div>
+
+          <div class="relative z-10 bg-white rounded-2xl p-6 border-2 border-orange shadow-sm">
+            <div class="w-10 h-10 rounded-full bg-orange text-navy font-display font-extrabold text-sm flex items-center justify-center mb-4">01</div>
+            <h3 class="font-display font-bold text-base text-navy">Riset</h3>
+            <p class="text-xs text-charcoal/80 mt-2 leading-relaxed">Penelaahan sumber publik, studi terdahulu, regulasi, dan pemetaan opsi energi.</p>
+            <span class="inline-block mt-3 text-[10px] font-bold uppercase tracking-wider text-orange">Aktif Saat Ini</span>
+          </div>
+
+          <div class="relative z-10 bg-white rounded-2xl p-6 border border-navy/10 shadow-sm">
+            <div class="w-10 h-10 rounded-full bg-navy text-white font-display font-extrabold text-sm flex items-center justify-center mb-4">02</div>
+            <h3 class="font-display font-bold text-base text-navy">Konsultasi</h3>
+            <p class="text-xs text-charcoal/80 mt-2 leading-relaxed">Pendekatan melalui pemerintah desa, paguyuban, dan pemilik/operator IKM.</p>
+          </div>
+
+          <div class="relative z-10 bg-white rounded-2xl p-6 border border-navy/10 shadow-sm">
+            <div class="w-10 h-10 rounded-full bg-navy text-white font-display font-extrabold text-sm flex items-center justify-center mb-4">03</div>
+            <h3 class="font-display font-bold text-base text-navy">Audit Energi</h3>
+            <p class="text-xs text-charcoal/80 mt-2 leading-relaxed">Pengukuran <em>baseline</em> bahan bakar, output tahu, suhu, dan biaya aktual.</p>
+          </div>
+
+          <div class="relative z-10 bg-white rounded-2xl p-6 border border-navy/10 shadow-sm">
+            <div class="w-10 h-10 rounded-full bg-navy text-white font-display font-extrabold text-sm flex items-center justify-center mb-4">04</div>
+            <h3 class="font-display font-bold text-base text-navy">Uji Coba Terbatas</h3>
+            <p class="text-xs text-charcoal/80 mt-2 leading-relaxed">Instalasi dan uji <em>retrofit</em> pada 1–2 IKM setelah kajian keselamatan disetujui.</p>
+          </div>
+
+          <div class="relative z-10 bg-white rounded-2xl p-6 border border-navy/10 shadow-sm">
+            <div class="w-10 h-10 rounded-full bg-forest text-white font-display font-extrabold text-sm flex items-center justify-center mb-4">05</div>
+            <h3 class="font-display font-bold text-base text-navy">Evaluasi</h3>
+            <p class="text-xs text-charcoal/80 mt-2 leading-relaxed">Penilaian kelayakan teknis, ekonomi, dan operasional sebelum perluasan.</p>
+          </div>
+        </div>
+
+        <!-- Impact Indicators Checklist -->
+        <div class="bg-white rounded-3xl p-7 sm:p-9 border border-navy/10 shadow-sm">
+          <h3 class="font-display font-bold text-xl text-navy mb-2">Indikator Dampak yang Dipantau</h3>
+          <p class="text-sm text-charcoal/75 mb-6">Seluruh indikator diukur dari selisih terhadap <em>baseline</em> sebelum <em>retrofit</em>.</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="flex items-start gap-3 p-4 rounded-xl bg-offwhite">
+              <svg class="w-5 h-5 text-forest shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              <div>
+                <h4 class="font-semibold text-sm text-navy">Konsumsi Bahan Bakar</h4>
+                <p class="text-xs text-charcoal/75">Diukur dalam satuan kg per kg tahu.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-4 rounded-xl bg-offwhite">
+              <svg class="w-5 h-5 text-forest shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              <div>
+                <h4 class="font-semibold text-sm text-navy">Biaya Energi Aktual</h4>
+                <p class="text-xs text-charcoal/75">Diukur dalam Rupiah (Rp) per kg tahu termasuk pengiriman.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-4 rounded-xl bg-offwhite">
+              <svg class="w-5 h-5 text-forest shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              <div>
+                <h4 class="font-semibold text-sm text-navy">Panas yang Dipulihkan</h4>
+                <p class="text-xs text-charcoal/75">Berdasarkan laju aliran massa air dan selisih suhu T4 − T3.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-4 rounded-xl bg-offwhite">
+              <svg class="w-5 h-5 text-forest shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              <div>
+                <h4 class="font-semibold text-sm text-navy">Stabilitas &amp; Keselamatan</h4>
+                <p class="text-xs text-charcoal/75">Pemantauan tarikan cerobong (<em>draft</em>) dan kadar CO area kerja.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-4 rounded-xl bg-offwhite sm:col-span-2 lg:col-span-2">
+              <svg class="w-5 h-5 text-forest shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              <div>
+                <h4 class="font-semibold text-sm text-navy">Emisi Cerobong (Bila Pengujian Tersedia)</h4>
+                <p class="text-xs text-charcoal/75">Tidak ada klaim penurunan emisi sebelum pengujian laboratorium atau pihak berwenang selesai.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         8. TIM (#tim)
+         ===================================================================== -->
+    <section id="tim" class="py-16 sm:py-24 bg-white border-t border-navy/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy">Tim Magnificent Solution</h2>
+          <p class="text-sm text-charcoal/80 mt-3">
+            Lokasi fokus: <strong>Desa Tropodo, Kecamatan Krian, Kabupaten Sidoarjo, Jawa Timur</strong>
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <div class="rounded-2xl bg-offwhite p-8 border border-navy/10 text-center">
+            <div class="w-16 h-16 rounded-full bg-navy text-white font-display font-extrabold text-xl flex items-center justify-center mx-auto mb-4">FP</div>
+            <h3 class="font-display font-bold text-lg text-navy">Feldan Putra Pribadi</h3>
+            <p class="text-xs font-semibold uppercase tracking-wider text-forest mt-1">Tim Magnificent Solution</p>
+          </div>
+          <div class="rounded-2xl bg-offwhite p-8 border border-navy/10 text-center">
+            <div class="w-16 h-16 rounded-full bg-forest text-white font-display font-extrabold text-xl flex items-center justify-center mx-auto mb-4">SR</div>
+            <h3 class="font-display font-bold text-lg text-navy">Savana Raya Abelia Putri</h3>
+            <p class="text-xs font-semibold uppercase tracking-wider text-forest mt-1">Tim Magnificent Solution</p>
+          </div>
+          <div class="rounded-2xl bg-offwhite p-8 border border-navy/10 text-center">
+            <div class="w-16 h-16 rounded-full bg-orange text-navy font-display font-extrabold text-xl flex items-center justify-center mx-auto mb-4">LP</div>
+            <h3 class="font-display font-bold text-lg text-navy">Leonard Pasau Palullungan</h3>
+            <p class="text-xs font-semibold uppercase tracking-wider text-forest mt-1">Tim Magnificent Solution</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="sumber" class="py-10 border-t border-navy/10">
+      <details class="max-w-3xl mx-auto px-4">
+        <summary class="font-display font-bold text-navy">Lihat sumber data</summary>
+        <ul class="mt-4 space-y-3 text-sm"><li><a class="underline underline-offset-4 hover:text-forest break-words" target="_blank" rel="noopener" href="https://www.kemenlh.go.id/news/detail/bina-industri-tahu-tropodo-klhbplh-dorong-ikm-naik-kelas-dengan-lakukan-transformasi-energi-ramah-lingkungan">KLH/BPLH (2025a), transformasi energi industri tahu Tropodo</a></li><li><a class="underline underline-offset-4 hover:text-forest break-words" target="_blank" rel="noopener" href="https://www.dlhk.sidoarjokab.go.id/001/1746406758">DLHK Sidoarjo (2025), verifikasi lapang</a></li><li><a class="underline underline-offset-4 hover:text-forest break-words" target="_blank" rel="noopener" href="https://titikterang.co.id/aktivis-lingkungan-korea-selatan-soroti-asap-tahu-tropodo/">Supriyadi (2026), TitikTerang</a></li><li><a class="underline underline-offset-4 hover:text-forest break-words" target="_blank" rel="noopener" href="https://doi.org/10.1007/s10668-024-05109-z">Ningsih et al. (2026), audit energi 40 IKM tahu</a></li><li><a class="underline underline-offset-4 hover:text-forest break-words" target="_blank" rel="noopener" href="https://jurnal.unpad.ac.id/teknotan/article/view/6352">Markumningsih et al. (2013), audit energi industri tahu</a></li><li><a class="underline underline-offset-4 hover:text-forest break-words" target="_blank" rel="noopener" href="https://journal.ugm.ac.id/agritech/article/download/9540/7115">Taufan et al. (2013), tungku tahu dan pemanasan air</a></li><li><a class="underline underline-offset-4 hover:text-forest break-words" target="_blank" rel="noopener" href="https://www.fao.org/sustainable-forest-management-toolbox/modules/wood-energy/1/en">FAO, energi kayu</a></li></ul>
+      </details>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="bg-navy text-white py-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+      <div class="font-display font-extrabold text-sm sm:text-base tracking-widest uppercase">
+        MAGNIFICENT SOLUTION <span class="text-orange mx-2">|</span> ENGINEERING • ENERGY • IMPACT
+      </div>
+      <p class="text-xs text-white/75 max-w-2xl mx-auto leading-relaxed">
+        Disusun berdasarkan <em>desk research</em> hingga Desember 2026; belum ada klaim penghematan atau prototipe di lapangan.
+      </p>
+      <p class="text-[11px] text-white/50 pt-2">
+        © 2026 Magnificent Solution — Shell LiveWire Indonesia 2026
+      </p>
+    </div>
+  </footer>
+
+  <!-- Interactive Script: Mobile Menu & SVG Measurement Point Highlighting -->
+  <script>
+    // Mobile drawer toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener('click', () => {
+        mobileBtn.setAttribute('aria-expanded', String(!mobileMenu.classList.toggle('hidden')));
+      });
+      // Close menu when a link is tapped
+      mobileMenu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => { mobileMenu.classList.add('hidden'); mobileBtn.setAttribute('aria-expanded','false'); });
+      });
+    }
+
+    // Highlight active measurement point on both SVG diagram and legend cards
+    function selectPoint(pointId) {
+      document.querySelectorAll('.measure-node').forEach((node) => {
+        node.classList.toggle('active', node.getAttribute('data-point') === pointId);
+      });
+      document.querySelectorAll('.measure-card').forEach((card) => {
+        card.classList.toggle('active', card.getAttribute('data-card') === pointId);
+      });
+    }
+
+    document.querySelectorAll('.measure-node').forEach((n) => n.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectPoint(n.dataset.point); }
+    }));
+    const spy = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) document.querySelectorAll('header nav a').forEach((a) =>
+        a.getAttribute('href') === '#' + e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    }), { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('section[id]').forEach((x) => spy.observe(x));
+
+    // Initialize default highlighted point on load
+    window.addEventListener('DOMContentLoaded', () => {
+      selectPoint('T1');
+    });
+  </script>
+</body>
+</html>
